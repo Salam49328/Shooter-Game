@@ -1,0 +1,261 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cyan: #54f5e5;
+  --pink: #ff4d91;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #090d18;
+  color: #eef6ff;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  position: fixed;
+  inset: 0;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#hud {
+  position: absolute;
+  z-index: 3;
+  inset: max(10px, env(safe-area-inset-top)) 14px auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 3vw, 36px);
+  pointer-events: none;
+  text-shadow: 0 2px 8px #000;
+}
+
+.stat,
+.health {
+  display: grid;
+  gap: 2px;
+}
+
+.stat span,
+.health > span {
+  color: #9fb1c8;
+  font-size: 10px;
+  letter-spacing: .16em;
+}
+
+.stat strong {
+  font-size: clamp(15px, 2.5vw, 22px);
+}
+
+.health {
+  width: clamp(90px, 18vw, 190px);
+}
+
+.health-track {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #303748;
+}
+
+.health-track i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--cyan);
+}
+
+.ammo {
+  margin-left: auto;
+}
+
+.pause-button {
+  width: 42px;
+  height: 38px;
+  border: 1px solid #72839b;
+  border-radius: 9px;
+  background: #10182a;
+  pointer-events: auto;
+  font-size: 18px;
+}
+
+.screen {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(3, 6, 14, .74);
+}
+
+.panel {
+  width: min(460px, 90vw);
+  padding: clamp(20px, 4vw, 34px);
+  border: 1px solid rgba(84, 245, 229, .38);
+  border-radius: 20px;
+  background: rgba(11, 17, 32, .97);
+  text-align: center;
+  box-shadow: 0 0 45px rgba(30, 220, 210, .12);
+}
+
+.logo {
+  width: 68px;
+  height: 68px;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font-size: 11px;
+  letter-spacing: .22em;
+}
+
+.panel h1 {
+  margin: 8px 0;
+  font-size: clamp(34px, 8vw, 62px);
+  line-height: .95;
+}
+
+.panel h1 b {
+  color: var(--cyan);
+}
+
+.panel h2 {
+  margin: 8px 0 20px;
+  font-size: 34px;
+}
+
+.panel p {
+  color: #b6c3d6;
+  line-height: 1.5;
+}
+
+.panel small {
+  display: block;
+  margin-top: 16px;
+  color: #91a1b7;
+  line-height: 1.6;
+}
+
+.primary,
+.secondary {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  margin-top: 15px;
+  border-radius: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.primary {
+  border: 0;
+  background: var(--cyan);
+  color: #06121a;
+}
+
+.secondary {
+  border: 1px solid #53627a;
+  background: #182238;
+}
+
+#touchControls {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+}
+
+.stick {
+  position: absolute;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  width: clamp(112px, 19vw, 160px);
+  height: clamp(112px, 19vw, 160px);
+  border-radius: 50%;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+#movePad {
+  left: max(18px, env(safe-area-inset-left));
+}
+
+#aimPad {
+  right: max(18px, env(safe-area-inset-right));
+}
+
+.stick-ring {
+  position: absolute;
+  inset: 8px;
+  border: 2px solid rgba(195, 220, 255, .25);
+  border-radius: 50%;
+  background: rgba(18, 30, 49, .24);
+}
+
+.knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 48px;
+  height: 48px;
+  transform: translate(-50%, -50%);
+  border: 2px solid rgba(255, 255, 255, .62);
+  border-radius: 50%;
+  background: rgba(84, 245, 229, .35);
+  box-shadow: 0 0 18px rgba(84, 245, 229, .2);
+}
+
+.actions {
+  position: absolute;
+  right: clamp(22px, 5vw, 70px);
+  bottom: clamp(145px, 25vh, 220px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  pointer-events: none;
+}
+
+.action {
+  min-width: 64px;
+  min-height: 52px;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 14px;
+  background: rgba(23, 33, 54, .88);
+  pointer-events: auto;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.action.fire {
+  grid-column: span 2;
+  min-height: 58px;
+  background: rgba(255, 77, 145, .78);
+}
